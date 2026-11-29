@@ -25,18 +25,13 @@ module ssegdraft(
 	input x,
 	input y,
 	input z,
-	output DPS,
 	output A,
 	output B,
 	output C,
 	output D,
 	output E,
 	output F,
-	output G,
-	output AN0,
-	output AN1,
-	output AN2,
-	output AN3
+	output G
 );
 
 wire X49, X55, X73_0, X73_2, X73_3, X73_5, X73_6, X73_8, X73_10, X73_11, X73_13, X73_15, X73_16, X77, X79, X87, X92, X98, X102, X104, X106, X108, X109, X111, X113, X115, X117, X119, X121, X123, X125, X127, X139_0, X139_1, X139_2, X139_3, X139_4, X139_5, X139_6, X139_7, X139_8, X139_9, X139_11, X139_12, X139_13, X139_14, X139_15, X139_16, X140;
@@ -148,10 +143,5 @@ muxlab5 #(2,1) U186 (
 	.data_in( {1'bx,X127} )
 );
 
-assign DPS = 1;
-assign AN0 = 0;
-assign AN1 = 1;
-assign AN2 = 1;
-assign AN3 = 1;
 
 endmodule

@@ -79,8 +79,6 @@ set_property src_info {type:XDC file:1 line:92 export:INPUT save:INPUT read:READ
 set_property PACKAGE_PIN V5 [get_ports {sF}]
 set_property src_info {type:XDC file:1 line:94 export:INPUT save:INPUT read:READ} [current_design]
 set_property PACKAGE_PIN U7 [get_ports {sG}]
-set_property src_info {type:XDC file:1 line:97 export:INPUT save:INPUT read:READ} [current_design]
-set_property PACKAGE_PIN V7 [get_ports DPS]
 set_property src_info {type:XDC file:1 line:100 export:INPUT save:INPUT read:READ} [current_design]
 set_property PACKAGE_PIN U2 [get_ports {AN0}]
 set_property src_info {type:XDC file:1 line:102 export:INPUT save:INPUT read:READ} [current_design]
