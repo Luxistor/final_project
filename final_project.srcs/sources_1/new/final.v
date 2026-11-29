@@ -5,7 +5,10 @@ module final_proj(
     input btnC,
     input btnL,
     input clk,
-    output [15:0]led
+    output [15:0]led,
+    output DPS,
+    output sA, sB, sC, sD, sE, sF, sG,
+    output AN0, AN1, AN2, AN3
 );
 
 wire btnC_up, btnL_up;
@@ -112,6 +115,25 @@ multibit_mux #(.NUM_INPUTS(2), .BUS_WIDTH(16)) switch_or_output_mux (
 .data_out(led),
 .select_in(decoded_state[3]),
 .data_in( {bytes_to_show, sw} )
+);
+
+ssegdraft sseg(
+.w(bytes_to_show[3]),
+.x(bytes_to_show[2]),
+.y(bytes_to_show[1]),
+.z(bytes_to_show[0]),
+.DPS(DPS),
+.A(sA),
+.B(sB),
+.C(sC),
+.D(sD),
+.E(sE),
+.F(sF),
+.G(sG),
+.AN0(AN0),
+.AN1(AN1),
+.AN2(AN2),
+.AN3(AN3)
 );
 
 endmodule

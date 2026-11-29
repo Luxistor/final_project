@@ -93,9 +93,11 @@ read_verilog -library xil_defaultlib {
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/dff_en.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/full_adder.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/mux.v}
+  {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/muxlab5.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/reg16.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/reg2.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/imports/Downloads/reg3.v}
+  {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/ssegdraft.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/final.v}
 }
 OPTRACE "Adding files" END { }

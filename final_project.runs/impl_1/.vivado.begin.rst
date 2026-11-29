@@ -13,3 +13,13 @@
     <Process Command="vivado.bat" Owner="addis" Host="ADDIS-ZENBOOK" Pid="33368" HostCore="24" HostMemory="033413771264">
     </Process>
 </ProcessHandle>
+<?xml version="1.0"?>
+<ProcessHandle Version="1" Minor="0">
+    <Process Command="vivado.bat" Owner="addis" Host="ADDIS-ZENBOOK" Pid="12384" HostCore="24" HostMemory="033413771264">
+    </Process>
+</ProcessHandle>
+<?xml version="1.0"?>
+<ProcessHandle Version="1" Minor="0">
+    <Process Command="vivado.bat" Owner="addis" Host="ADDIS-ZENBOOK" Pid="27148" HostCore="24" HostMemory="033413771264">
+    </Process>
+</ProcessHandle>
