@@ -137,13 +137,6 @@ full_adder ADDER15(
 .c_out(c_out)
 );
 
-full_adder ADDER16(
-.A(A[7]),
-.B(B[7]),
-.c_in(ic_out[6]),
-.S(S[7]),
-.c_out(ic_out[7])
-);
 
 
 
