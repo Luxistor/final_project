@@ -29,7 +29,6 @@ output [31:0]F
 wire [31:0] in7, in6, in5, in4, in3, in2, in1, in0;
 wire sum_c, diff_c;
 
-assign in2 = L;
 assign in3 = R;
 assign in4 = R;
 assign in5 = R;
@@ -56,6 +55,13 @@ adder16 subtractor16_0 (
     .c_in(1'b1),
     .S(in1[15:0]),
     .c_out(diff_c)
+);
+
+// opcode 2, L*R
+mul16_signed multiplier(
+ .x(L),
+ .y(R),
+ .P(in2)
 );
 
 // sign extend, this is to work with two's complement
