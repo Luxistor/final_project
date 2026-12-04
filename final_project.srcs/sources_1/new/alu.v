@@ -64,11 +64,11 @@ mul16_signed multiplier(
 );
 
 // opcode 3, L*L
-mul16_signed squarer(
-	.x(L),
-	.y(L),
-	.P(in3),
-);
+//mul16_signed squarer(
+//	.x(L),
+//	.y(L),
+//	.P(in3),
+//);
 
 // sign extend, this is to work with two's complement
 xor sign_extend_add[15:0] (in0[31:16], L[15], R[15], sum_c);
