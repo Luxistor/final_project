@@ -120,7 +120,6 @@ set rc [catch {
   set_param checkpoint.writeSynthRtdsInDcp 1
   set_param general.usePosixSpawnForFork 1
   set_param chipscope.maxJobs 6
-  set_param synth.incrementalSynthesisCache C:/Users/addis/AppData/Roaming/Xilinx/Vivado/.Xil/Vivado-15348-Addis-Zenbook/incrSyn
   set_param xicom.use_bs_reader 1
   set_param runs.launchOptions { -jobs 24  }
 OPTRACE "create in-memory project" START { }

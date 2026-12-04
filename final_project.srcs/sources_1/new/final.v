@@ -122,26 +122,25 @@ multibit_mux #(.NUM_INPUTS(2), .BUS_WIDTH(16)) switch_or_output_mux (
 .data_in( {bytes_to_show, sw} )
 );
 
-wire [1:0]anode_state, next_anode_state;
-reg2 current_anode_state (
+wire [15:0]anode_state, next_anode_state;
+reg16 current_anode_state (
     .in_D(next_anode_state),
     .in_EN(1),
     .in_CLK(clk),
-    .RST(0),
     .out_Q(anode_state)
 );
 
 // always on bbg
-adder2 anode_state_incrementer (
+adder16 anode_state_incrementer (
     .A(anode_state),
-    .B(2'b01),
+    .B(16'b0000000000000001),
     .c_in(0),
     .S(next_anode_state)
 );
 
 wire [3:0] anode_decoded;
 decoder #(2,3) who_up_decoding_their_anode (
-    .address_in(anode_state),
+    .address_in(anode_state[15:14]),
     .en_in(1'b1),
     .data_out(anode_decoded)
 );
@@ -155,7 +154,7 @@ assign AN3 = ~anode_decoded[3];
 wire [3:0]displayValue;
 multibit_mux #(.NUM_INPUTS(4), .BUS_WIDTH(4)) valueSelector (
     .data_out(displayValue),
-    .select_in(anode_state),
+    .select_in(anode_state[15:14]),
     .data_in({bytes_to_show[15:12], bytes_to_show[11:8], bytes_to_show[7:4], bytes_to_show[3:0]})
 );
 
