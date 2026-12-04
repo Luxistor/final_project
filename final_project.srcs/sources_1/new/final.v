@@ -1,9 +1,9 @@
 `timescale 1ns / 1ps
 
 // TODO:
-// 1- Figure out how to get the SSEG displaying on all 4 lights not just one (the answer is a clock divider from a previous lab apparently)
-// 2- Implement multiplication & squaring
-// 3- Decide how we want to input and display signed integers. Currently using two's complements. Do we want a sign bit on display? What about input?
+// 1- Figure out how to get the SSEG displaying on all 4 lights not just one
+// 2- Squaring integrated into the FSM
+// 3- Switch input and output to be signed magnitude
 
 
 module final_proj(
