@@ -59,9 +59,11 @@ OPTRACE "synth_1" START { ROLLUP_AUTO }
 set_param checkpoint.writeSynthRtdsInDcp 1
 set_param general.usePosixSpawnForFork 1
 set_param chipscope.maxJobs 6
+set_param synth.incrementalSynthesisCache C:/Users/addis/AppData/Roaming/Xilinx/Vivado/.Xil/Vivado-15348-Addis-Zenbook/incrSyn
 set_param xicom.use_bs_reader 1
 set_msg_config -id {Synth 8-256} -limit 10000
 set_msg_config -id {Synth 8-638} -limit 10000
+set_msg_config  -id {17-179}  -suppress 
 set_msg_config  -id {17-179}  -suppress 
 set_msg_config  -id {17-179}  -suppress 
 set_msg_config  -id {17-179}  -suppress 
@@ -94,6 +96,8 @@ read_verilog -library xil_defaultlib {
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/imports/Additional_components/decoder.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/dff_en.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/full_adder.v}
+  {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/mul16_singed.v}
+  {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/mul16_unsigned.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/mux.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/reg16.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/reg2.v}
