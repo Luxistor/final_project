@@ -29,7 +29,6 @@ output [31:0]F
 wire [31:0] in7, in6, in5, in4, in3, in2, in1, in0;
 wire sum_c, diff_c;
 
-assign in3 = R;
 assign in4 = R;
 assign in5 = R;
 assign in6 = R;
@@ -62,6 +61,13 @@ mul16_signed multiplier(
  .x(L),
  .y(R),
  .P(in2)
+);
+
+// opcode 3, L*L
+mul16_signed squarer(
+	.x(L),
+	.y(L),
+	.P(in3)
 );
 
 // sign extend, this is to work with two's complement

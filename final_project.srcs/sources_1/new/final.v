@@ -1,9 +1,9 @@
 `timescale 1ns / 1ps
 
 // TODO:
-// 1- Figure out how to get the SSEG displaying on all 4 lights not just one (the answer is a clock divider from a previous lab apparently)
-// 2- Implement multiplication & squaring
-// 3- Decide how we want to input and display signed integers. Currently using two's complements. Do we want a sign bit on display? What about input?
+// 1- Figure out how to get the SSEG displaying on all 4 lights not just one
+// 2- Squaring integrated into the FSM
+// 3- Switch input and output to be signed magnitude
 
 
 module final_proj(
@@ -122,12 +122,40 @@ multibit_mux #(.NUM_INPUTS(2), .BUS_WIDTH(16)) switch_or_output_mux (
 .data_in( {bytes_to_show, sw} )
 );
 
-wire [3:0]displayValue;
+wire [15:0]anode_state, next_anode_state;
+reg16 current_anode_state (
+    .in_D(next_anode_state),
+    .in_EN(1),
+    .in_CLK(clk),
+    .out_Q(anode_state)
+);
 
+// always on bbg
+adder16 anode_state_incrementer (
+    .A(anode_state),
+    .B(16'b0000000000000001),
+    .c_in(0),
+    .S(next_anode_state)
+);
+
+wire [3:0] anode_decoded;
+decoder #(2,3) who_up_decoding_their_anode (
+    .address_in(anode_state[15:14]),
+    .en_in(1'b1),
+    .data_out(anode_decoded)
+);
+
+assign AN0 = ~anode_decoded[0];
+assign AN1 = ~anode_decoded[1];
+assign AN2 = ~anode_decoded[2];
+assign AN3 = ~anode_decoded[3];
+
+
+wire [3:0]displayValue;
 multibit_mux #(.NUM_INPUTS(4), .BUS_WIDTH(4)) valueSelector (
     .data_out(displayValue),
-    .select_in(sw[1:0]),
-    .data_in(bytes_to_show)
+    .select_in(anode_state[15:14]),
+    .data_in({bytes_to_show[15:12], bytes_to_show[11:8], bytes_to_show[7:4], bytes_to_show[3:0]})
 );
 
 sseghex sseg(
@@ -144,9 +172,17 @@ sseghex sseg(
 .G(sG)
 );
 
-assign AN0 = 1'b0;
-//assign AN1 = 1'b0;
-//assign AN2 = 1'b0;
-//assign AN3 = 1'b0;
+// A   B   C   D
+// an0 an1 an2 an3
+// Multiplexor -> Opcode held in 2 bit register
+// in1 = 0-3
+// in2 = 4-7
+// in3 = 8-11
+// in4 = 12-15
+// Decoder turns 4 bits -> numbers. DEcoder 0 = an0, decoder 1 = an1 etc...
+// Have a adder that adds every clock tick incrementing the state
+//lol we got it
+
+
 
 endmodule

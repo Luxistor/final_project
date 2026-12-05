@@ -72,6 +72,7 @@ set_msg_config  -id {17-179}  -suppress
 set_msg_config  -id {17-179}  -suppress 
 set_msg_config  -id {17-179}  -suppress 
 set_msg_config  -id {17-179}  -suppress 
+set_msg_config  -id {17-179}  -suppress 
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a35tcpg236-1
 
@@ -94,6 +95,8 @@ read_verilog -library xil_defaultlib {
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/imports/Additional_components/decoder.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/dff_en.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/full_adder.v}
+  {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/mul16_singed.v}
+  {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/mul16_unsigned.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/mux.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/reg16.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/reg2.v}
