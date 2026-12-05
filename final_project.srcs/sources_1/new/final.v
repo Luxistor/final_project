@@ -32,13 +32,16 @@ debouncer debouncer1(
     .PB_up(btnC_up)
 );
 
+wire [15:0] A,B;
+wire [2:0] Op;
+wire should_reset_state;
 // stores current state 0 -> 4
 wire [1:0]state, next_state;
 reg2 current_state (
     .in_D(next_state),
     .in_EN(btnC_up),
     .in_CLK(clk),
-    .RST(0),
+    .RST(should_reset_state),
     .out_Q(state)
 );
 
@@ -58,14 +61,25 @@ decoder #(2,3) state_decoder (
     .data_out(decoded_state)
 );
 
+wire [7:0] op_decoded;
+decoder #(3) opcode_decoder (
+    .address_in(Op),
+    .en_in(1'b1),
+    .data_out(op_decoded)
+);
+
 // we do a load if and only if we are in the correct state AND btnC goes up
 wire load_Opcode, load_A, load_B;
 and should_load_opcode(load_Opcode, decoded_state[0], btnC_up);
 and should_load_A(load_A, decoded_state[1], btnC_up);
 and should_load_B(load_B, decoded_state[2], btnC_up);
 
-wire [15:0] A,B;
-wire [2:0] Op;
+// if an operation is not BINARY it is UNARY (only one number) it goes here. squaring falls under this category
+wire is_unary;
+or unary_op0(is_unary, op_decoded[3]);
+or unary_op1(is_unary, op_decoded[4]);
+and skip_B(should_reset_state, load_A, is_unary)
+
 reg3 opcode_storage(
     .in_D(sw[2:0]),
     .in_EN(load_Opcode),

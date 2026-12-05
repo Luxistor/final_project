@@ -29,7 +29,8 @@ output [31:0]F
 wire [31:0] in7, in6, in5, in4, in3, in2, in1, in0;
 wire sum_c, diff_c;
 
-assign in4 = R;
+// opcode 4 -> load L
+assign in4 = L;
 assign in5 = R;
 assign in6 = R;
 assign in7 = R;
