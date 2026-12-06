@@ -29,8 +29,9 @@ output [31:0]F
 wire [31:0] in7, in6, in5, in4, in3, in2, in1, in0;
 wire sum_c, diff_c;
 
-// opcode 4 -> load L
-assign in4 = L;
+// opcode 4, load L, extends to 32 bits
+assign in4[15:0]  = L;           
+assign in4[31:16] = {16{L[15]}}; // high half is Ls sign bit
 assign in5 = R;
 assign in6 = R;
 assign in7 = R;

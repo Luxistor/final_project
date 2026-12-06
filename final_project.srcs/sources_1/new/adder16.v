@@ -6,7 +6,6 @@ output [15:0] S,
 output c_out
 );
 
-wire notr;
 wire [14:0] ic_out;
 
 full_adder ADDER0(
