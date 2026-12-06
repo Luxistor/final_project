@@ -1,33 +1,13 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 10/16/2025 10:36:32 AM
-// Design Name: 
-// Module Name: reg3
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
 
 module reg2(
-    input [1:0] in_D,
-    input in_EN,
-    input in_CLK,
-    input RST,
-    output [1:0] out_Q
-    );
+	input [1:0] in_D,
+	input in_EN,
+	input in_CLK,
+	input RST,
+	output [1:0] out_Q
+);
    
- 
 wire not_r, en_or_rst;
 wire [1:0] d_gated;
 

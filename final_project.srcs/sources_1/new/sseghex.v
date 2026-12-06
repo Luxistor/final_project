@@ -14,7 +14,6 @@ module sseghex(
 	output G
 );
 
-
 //wires to represent !inputs
 wire notw;
 wire notx;
@@ -70,6 +69,5 @@ or orD(D,n1,n4,n7,n10,n15);
 or orE(E,n1,n3,n4,n5,n7,n9);
 or orF(F,n1,n2,n3,n7,n13);
 or orG(G,n0,n1,n7,n12);
-
 
 endmodule

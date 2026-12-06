@@ -1,9 +1,8 @@
-
 module reg3 (
-    input [2:0] in_D,
-    input in_EN,
-    input in_CLK,
-    output [2:0] out_Q
+	input [2:0] in_D,
+	input in_EN,
+	input in_CLK,
+	output [2:0] out_Q
 );
     
 dff_en dff2 (

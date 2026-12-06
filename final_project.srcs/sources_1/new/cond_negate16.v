@@ -1,4 +1,3 @@
-
 // flip every bit only when neg = 1 then add neg as the +1
 // only when neg = 1 tho
 module cond_negate16(

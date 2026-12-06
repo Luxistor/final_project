@@ -1,4 +1,3 @@
-
 // -- Meghana Jain, Binghamton University
 // -- Digital Logic Design / Sophomore Design
 
