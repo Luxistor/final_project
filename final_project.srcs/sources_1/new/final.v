@@ -70,15 +70,14 @@ decoder #(3) opcode_decoder (
 
 // we do a load if and only if we are in the correct state AND btnC goes up
 wire load_Opcode, load_A, load_B;
-and should_load_opcode(load_Opcode, decoded_state[0], btnC_up);
-and should_load_A(load_A, decoded_state[1], btnC_up);
-and should_load_B(load_B, decoded_state[2], btnC_up);
+and should_load_opcode(load_Opcode, decoded_state[1], btnC_up);
+and should_load_A(load_A, decoded_state[2], btnC_up);
+and should_load_B(load_B, decoded_state[3], btnC_up);
 
 // if an operation is not BINARY it is UNARY (only one number) it goes here. squaring falls under this category
 wire is_unary;
-or unary_op0(is_unary, op_decoded[3]);
-or unary_op1(is_unary, op_decoded[4]);
-and skip_B(should_reset_state, load_A, is_unary)
+or unary_op(is_unary, op_decoded[3], op_decoded[4]);
+and skip_B(should_reset_state, load_A, is_unary);
 
 reg3 opcode_storage(
     .in_D(sw[2:0]),
@@ -132,7 +131,7 @@ multibit_mux #(.NUM_INPUTS(2), .BUS_WIDTH(16)) select_bytes_mux (
 // for states 0-2, show switches, when calculator is ready (state 3), sshow output
 multibit_mux #(.NUM_INPUTS(2), .BUS_WIDTH(16)) switch_or_output_mux (
 .data_out(led),
-.select_in(decoded_state[3]),
+.select_in(decoded_state[1]),
 .data_in( {bytes_to_show, sw} )
 );
 
