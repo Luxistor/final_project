@@ -1,11 +1,5 @@
 `timescale 1ns / 1ps
 
-// TODO:
-// 1- Figure out how to get the SSEG displaying on all 4 lights not just one
-// 2- Squaring integrated into the FSM
-// 3- Switch input and output to be signed magnitude
-
-
 module final_proj(
     input [15:0]sw,
     input btnC,
@@ -79,6 +73,12 @@ wire is_unary;
 or unary_op(is_unary, op_decoded[3], op_decoded[4]);
 and skip_B(should_reset_state, load_A, is_unary);
 
+wire [15:0] sw_tc;
+signed_mag_to_twos_comp input_convert(
+    .sm(sw),
+    .tc(sw_tc)
+);
+
 reg3 opcode_storage(
     .in_D(sw[2:0]),
     .in_EN(load_Opcode),
@@ -87,14 +87,14 @@ reg3 opcode_storage(
 );
 
 reg16 a_storage(
-    .in_D(sw),
+    .in_D(sw_tc),
     .in_EN(load_A),
     .in_CLK(clk),
     .out_Q(A)
 );
 
 reg16 b_storage(
-    .in_D(sw),
+    .in_D(sw_tc),
     .in_EN(load_B),
     .in_CLK(clk),
     .out_Q(B)
@@ -107,6 +107,12 @@ alu alu_0(
     .R(B),
     .Op(Op),
     .F(alu_output)
+);
+
+wire [31:0] result_sm;
+twos_comp_to_signed_mag output_convert(
+    .tc(alu_output),
+    .sm(result_sm)
 );
 
 // are we on the low or high bits
@@ -125,13 +131,13 @@ wire [15:0] bytes_to_show;
 multibit_mux #(.NUM_INPUTS(2), .BUS_WIDTH(16)) select_bytes_mux (
 .data_out(bytes_to_show),
 .select_in(high_reg_out),
-.data_in( {alu_output[31:16], alu_output[15:0]} )
+.data_in( {result_sm[31:16], result_sm[15:0]} )
 );
    
 // for states 0-2, show switches, when calculator is ready (state 3), sshow output
 multibit_mux #(.NUM_INPUTS(2), .BUS_WIDTH(16)) switch_or_output_mux (
 .data_out(led),
-.select_in(decoded_state[1]),
+.select_in(decoded_state[0]),
 .data_in( {bytes_to_show, sw} )
 );
 
@@ -163,7 +169,6 @@ assign AN1 = ~anode_decoded[1];
 assign AN2 = ~anode_decoded[2];
 assign AN3 = ~anode_decoded[3];
 
-
 wire [3:0]displayValue;
 multibit_mux #(.NUM_INPUTS(4), .BUS_WIDTH(4)) valueSelector (
     .data_out(displayValue),
@@ -184,18 +189,5 @@ sseghex sseg(
 .F(sF),
 .G(sG)
 );
-
-// A   B   C   D
-// an0 an1 an2 an3
-// Multiplexor -> Opcode held in 2 bit register
-// in1 = 0-3
-// in2 = 4-7
-// in3 = 8-11
-// in4 = 12-15
-// Decoder turns 4 bits -> numbers. DEcoder 0 = an0, decoder 1 = an1 etc...
-// Have a adder that adds every clock tick incrementing the state
-//lol we got it
-
-
 
 endmodule

@@ -1,5 +1,5 @@
 // twos complement -> signed magnitude
-module tc_to_sm32(
+module twos_comp_to_signed_mag(
  input [31:0] tc,
  output [31:0] sm
 );
