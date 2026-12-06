@@ -1,11 +1,10 @@
 
-module reg3(
+module reg3 (
     input [2:0] in_D,
     input in_EN,
     input in_CLK,
     output [2:0] out_Q
-    );
-   
+);
     
 dff_en dff2 (
 	.data_out(out_Q[2]),
@@ -28,4 +27,4 @@ dff_en dff0 (
 	.in_EN(in_EN)
 );
 
-endmodule;
+endmodule

@@ -1,24 +1,4 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 11/28/2026 10:44:20 PM
-// Design Name: 
-// Module Name: ssegdraft
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
-
 
 module sseghex(
 	input w,
@@ -45,7 +25,6 @@ not not1(notw,w);
 not not2(notx,x);
 not not3(noty,y);
 not not4(notz,z);
-
 
 //wires to represent each number 0-15
 wire n0;
@@ -91,7 +70,6 @@ or orD(D,n1,n4,n7,n10,n15);
 or orE(E,n1,n3,n4,n5,n7,n9);
 or orF(F,n1,n2,n3,n7,n13);
 or orG(G,n0,n1,n7,n12);
-
 
 
 endmodule

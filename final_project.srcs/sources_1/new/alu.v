@@ -1,29 +1,10 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 11/05/2026 12:12:54 PM
-// Design Name: 
-// Module Name: lab9_alu
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
 
 module alu(
-input [15:0]L,
-input [15:0]R,
-input [2:0]Op,
-output [31:0]F
+    input [15:0]L,
+    input [15:0]R,
+    input [2:0]Op,
+    output [31:0]F
 );
 
 wire [31:0] in7, in6, in5, in4, in3, in2, in1, in0;

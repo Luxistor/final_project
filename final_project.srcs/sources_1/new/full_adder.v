@@ -8,7 +8,6 @@ module full_adder(
 
 wire X13, X14, X15;
 
-
 xor U2 (S,A, B, c_in);
 
 or U8 (c_out,X13, X14, X15);

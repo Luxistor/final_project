@@ -29,7 +29,7 @@ debouncer debouncer1(
 wire [15:0] A,B;
 wire [2:0] Op;
 wire should_reset_state;
-// stores current state 0 -> 4
+// stores current state 0 -> 3
 wire [1:0]state, next_state;
 reg2 current_state (
     .in_D(next_state),
@@ -134,7 +134,7 @@ multibit_mux #(.NUM_INPUTS(2), .BUS_WIDTH(16)) select_bytes_mux (
 .data_in( {result_sm[31:16], result_sm[15:0]} )
 );
    
-// for states 0-2, show switches, when calculator is ready (state 3), sshow output
+// for states 1-3, show switches, when calculator is ready (state 0), sshow output
 multibit_mux #(.NUM_INPUTS(2), .BUS_WIDTH(16)) switch_or_output_mux (
 .data_out(led),
 .select_in(decoded_state[0]),
@@ -149,7 +149,6 @@ reg16 current_anode_state (
     .out_Q(anode_state)
 );
 
-// always on bbg
 adder16 anode_state_incrementer (
     .A(anode_state),
     .B(16'b0000000000000001),
@@ -169,18 +168,18 @@ assign AN1 = ~anode_decoded[1];
 assign AN2 = ~anode_decoded[2];
 assign AN3 = ~anode_decoded[3];
 
-wire [3:0]displayValue;
+wire [3:0]display_value;
 multibit_mux #(.NUM_INPUTS(4), .BUS_WIDTH(4)) valueSelector (
-    .data_out(displayValue),
+    .data_out(display_value),
     .select_in(anode_state[15:14]),
     .data_in({bytes_to_show[15:12], bytes_to_show[11:8], bytes_to_show[7:4], bytes_to_show[3:0]})
 );
 
 sseghex sseg(
-.w(displayValue[3]),
-.x(displayValue[2]),
-.y(displayValue[1]),
-.z(displayValue[0]),
+.w(display_value[3]),
+.x(display_value[2]),
+.y(display_value[1]),
+.z(display_value[0]),
 .A(sA),
 .B(sB),
 .C(sC),
