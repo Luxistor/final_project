@@ -59,11 +59,10 @@ OPTRACE "synth_1" START { ROLLUP_AUTO }
 set_param checkpoint.writeSynthRtdsInDcp 1
 set_param general.usePosixSpawnForFork 1
 set_param chipscope.maxJobs 6
+set_param synth.incrementalSynthesisCache C:/Users/addis/AppData/Roaming/Xilinx/Vivado/.Xil/Vivado-8556-Addis-Zenbook/incrSyn
 set_param xicom.use_bs_reader 1
 set_msg_config -id {Synth 8-256} -limit 10000
 set_msg_config -id {Synth 8-638} -limit 10000
-set_msg_config  -id {17-179}  -suppress 
-set_msg_config  -id {17-179}  -suppress 
 set_msg_config  -id {17-179}  -suppress 
 set_msg_config  -id {17-179}  -suppress 
 set_msg_config  -id {17-179}  -suppress 
@@ -91,17 +90,21 @@ read_verilog -library xil_defaultlib {
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/adder16.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/adder2.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/alu.v}
+  {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/cond_negate16.v}
+  {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/cond_negate32.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/debouncer.v}
-  {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/imports/Additional_components/decoder.v}
+  {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/decoder.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/dff_en.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/full_adder.v}
-  {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/mul16_singed.v}
+  {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/mul16_signed.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/mul16_unsigned.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/mux.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/reg16.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/reg2.v}
-  {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/imports/Downloads/reg3.v}
+  {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/reg3.v}
+  {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/signed_mag_to_twos_comp.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/sseghex.v}
+  {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/twos_comp_to_signed_mag.v}
   {C:/Users/addis/Downloads/DLD Final/final_project/final_project.srcs/sources_1/new/final.v}
 }
 OPTRACE "Adding files" END { }

@@ -108,8 +108,6 @@ set_msg_config  -id {17-179}  -suppress
 set_msg_config  -id {17-179}  -suppress 
 set_msg_config  -id {17-179}  -suppress 
 set_msg_config  -id {17-179}  -suppress 
-set_msg_config  -id {17-179}  -suppress 
-set_msg_config  -id {17-179}  -suppress 
 
 OPTRACE "impl_1" START { ROLLUP_1 }
 OPTRACE "Phase: Init Design" START { ROLLUP_AUTO }
@@ -120,6 +118,7 @@ set rc [catch {
   set_param checkpoint.writeSynthRtdsInDcp 1
   set_param general.usePosixSpawnForFork 1
   set_param chipscope.maxJobs 6
+  set_param synth.incrementalSynthesisCache C:/Users/addis/AppData/Roaming/Xilinx/Vivado/.Xil/Vivado-8556-Addis-Zenbook/incrSyn
   set_param xicom.use_bs_reader 1
   set_param runs.launchOptions { -jobs 24  }
 OPTRACE "create in-memory project" START { }
